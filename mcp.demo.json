@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "demo": {
+      "transport": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["-m", "app.mcp_servers.demo"],
+      "allowed_tools": ["search_hotels", "search_attractions", "route", "refresh_offer"]
+    }
+  },
+  "capabilities": {
+    "search_hotels": {"server": "demo", "tool": "search_hotels"},
+    "search_attractions": {"server": "demo", "tool": "search_attractions"},
+    "route": {"server": "demo", "tool": "route"},
+    "refresh_offer": {"server": "demo", "tool": "refresh_offer"}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "servers": {
+    "hotels": {
+      "transport": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["-m", "app.mcp_servers.live"],
+      "env_vars": [
+        "GOOGLE_MAPS_API_KEY",
+        "BOOKING_API_TOKEN",
+        "BOOKING_AFFILIATE_ID",
+        "BOOKING_BASE_URL"
+      ],
+      "allowed_tools": ["search_hotels", "refresh_offer"]
+    },
+    "maps": {
+      "transport": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["-m", "app.mcp_servers.live"],
+      "env_vars": ["GOOGLE_MAPS_API_KEY"],
+      "allowed_tools": ["search_attractions", "route"]
+    }
+  },
+  "capabilities": {
+    "search_hotels": {"server": "hotels", "tool": "search_hotels"},
+    "search_attractions": {"server": "maps", "tool": "search_attractions"},
+    "route": {"server": "maps", "tool": "route"},
+    "refresh_offer": {"server": "hotels", "tool": "refresh_offer"}
+  }
+}
