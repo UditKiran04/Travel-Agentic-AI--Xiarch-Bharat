@@ -12,3 +12,5 @@ data/
 playwright-report/
 test-results/
 *.bundle
+*.tsbuildinfo
+mcp.json

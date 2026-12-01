@@ -1,0 +1,1084 @@
+{
+  "case": "approved-dummy-booking",
+  "simulation": true,
+  "events": [
+    {
+      "type": "planning",
+      "message": "Research stays and places, then check routes and budget.",
+      "data": {
+        "steps": [
+          "Compare hotels",
+          "Research attractions",
+          "Build daily routes",
+          "Check schedule and budget"
+        ],
+        "mode": "demo",
+        "strategy": "simulated"
+      },
+      "at": "2026-12-01T16:39:24.327259Z"
+    },
+    {
+      "type": "planning",
+      "message": "Running the simulated hotel and attraction research workflow.",
+      "data": {
+        "simulation": true
+      },
+      "at": "2026-12-01T16:39:24.327337Z"
+    },
+    {
+      "type": "tool",
+      "message": "Search hotels.",
+      "data": {
+        "tool": "search_hotels",
+        "agent": "hotel-researcher",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.327474Z"
+    },
+    {
+      "type": "tool",
+      "message": "Search hotels completed.",
+      "data": {
+        "tool": "search_hotels",
+        "agent": "hotel-researcher",
+        "status": "completed",
+        "count": 3
+      },
+      "at": "2026-12-01T16:39:24.327692Z"
+    },
+    {
+      "type": "tool",
+      "message": "Search attractions.",
+      "data": {
+        "tool": "search_attractions",
+        "agent": "attraction-researcher",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.327775Z"
+    },
+    {
+      "type": "tool",
+      "message": "Search attractions completed.",
+      "data": {
+        "tool": "search_attractions",
+        "agent": "attraction-researcher",
+        "status": "completed",
+        "count": 12
+      },
+      "at": "2026-12-01T16:39:24.327991Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.328284Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.328376Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.328715Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.328766Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.328833Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.328876Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.328940Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.328974Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.329018Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.329055Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.329105Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.329137Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.329191Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.329222Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.329260Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.329289Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.329329Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.329361Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "started",
+        "attempt": 1
+      },
+      "at": "2026-12-01T16:39:24.329411Z"
+    },
+    {
+      "type": "tool",
+      "message": "Compute route completed.",
+      "data": {
+        "tool": "compute_route",
+        "agent": "coordinator",
+        "status": "completed",
+        "count": 1
+      },
+      "at": "2026-12-01T16:39:24.329444Z"
+    },
+    {
+      "type": "validation",
+      "message": "Checked provider IDs, visit windows, trip dates and listed costs.",
+      "data": {
+        "tool_calls": 12
+      },
+      "at": "2026-12-01T16:39:24.329487Z"
+    },
+    {
+      "type": "plan",
+      "message": "Your travel plan is ready.",
+      "data": {
+        "id": "bc8a3535-2367-4437-9ba0-8ac31c9e9bf2",
+        "request": {
+          "destination": "Jaipur",
+          "start_date": "2026-12-31",
+          "end_date": "2027-01-03",
+          "adults": 2,
+          "rooms": 1,
+          "budget_total": 30000.0,
+          "currency": "INR",
+          "booker_country": "IN",
+          "interests": [
+            "culture",
+            "food"
+          ],
+          "pace": "balanced",
+          "transport": "drive",
+          "message": "",
+          "mode": "demo",
+          "simulate_failure": null,
+          "selected_hotel_id": null,
+          "excluded_place_ids": [],
+          "included_place_ids": []
+        },
+        "destination": "Jaipur",
+        "summary": "A 4-day balanced stay in Jaipur, shaped around culture, food.",
+        "days": [
+          {
+            "day_number": 1,
+            "date": "2026-12-31",
+            "activities": [
+              {
+                "id": "3b427aad-dc0f-48cf-b703-a6c5e34ca63d",
+                "place_id": "amber-fort",
+                "title": "Amber Fort",
+                "start_time": "09:29",
+                "end_time": "11:59",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 400.0,
+                "kind": "visit"
+              },
+              {
+                "id": "3e256fc6-6f5f-4507-817e-92cc0b8b504d",
+                "place_id": "panna-meena",
+                "title": "Panna Meena ka Kund",
+                "start_time": "12:33",
+                "end_time": "13:18",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 0.0,
+                "kind": "visit"
+              },
+              {
+                "id": "aff63006-14db-408e-99c9-7c13ae0969f7",
+                "place_id": "city-palace",
+                "title": "City Palace",
+                "start_time": "14:14",
+                "end_time": "16:14",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 600.0,
+                "kind": "visit"
+              }
+            ],
+            "routes": [
+              {
+                "from_place_id": "demo-garden",
+                "to_place_id": "amber-fort",
+                "mode": "drive",
+                "duration_minutes": 29,
+                "distance_km": 11.48,
+                "polyline": [
+                  {
+                    "lat": 26.9168,
+                    "lng": 75.7998
+                  },
+                  {
+                    "lat": 26.9855,
+                    "lng": 75.8513
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.328353Z"
+                }
+              },
+              {
+                "from_place_id": "amber-fort",
+                "to_place_id": "panna-meena",
+                "mode": "drive",
+                "duration_minutes": 4,
+                "distance_km": 1.49,
+                "polyline": [
+                  {
+                    "lat": 26.9855,
+                    "lng": 75.8513
+                  },
+                  {
+                    "lat": 26.9962,
+                    "lng": 75.851
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.328749Z"
+                }
+              },
+              {
+                "from_place_id": "panna-meena",
+                "to_place_id": "city-palace",
+                "mode": "drive",
+                "duration_minutes": 26,
+                "distance_km": 10.35,
+                "polyline": [
+                  {
+                    "lat": 26.9962,
+                    "lng": 75.851
+                  },
+                  {
+                    "lat": 26.9258,
+                    "lng": 75.8237
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.328857Z"
+                }
+              }
+            ],
+            "estimated_cost": 1000.0
+          },
+          {
+            "day_number": 2,
+            "date": "2027-01-01",
+            "activities": [
+              {
+                "id": "31dc53f7-5749-4b1f-ba5d-38ccd8710048",
+                "place_id": "jantar-mantar",
+                "title": "Jantar Mantar",
+                "start_time": "09:09",
+                "end_time": "10:24",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 200.0,
+                "kind": "visit"
+              },
+              {
+                "id": "d07ffd33-8bfe-4e32-ac4b-29a9b1d309db",
+                "place_id": "hawa-mahal",
+                "title": "Hawa Mahal",
+                "start_time": "10:55",
+                "end_time": "11:55",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 200.0,
+                "kind": "visit"
+              },
+              {
+                "id": "1cf3a77b-738e-461c-be7a-1faafbd05930",
+                "place_id": "albert-hall",
+                "title": "Albert Hall Museum",
+                "start_time": "12:30",
+                "end_time": "14:00",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 300.0,
+                "kind": "visit"
+              }
+            ],
+            "routes": [
+              {
+                "from_place_id": "demo-garden",
+                "to_place_id": "jantar-mantar",
+                "mode": "drive",
+                "duration_minutes": 9,
+                "distance_km": 3.27,
+                "polyline": [
+                  {
+                    "lat": 26.9168,
+                    "lng": 75.7998
+                  },
+                  {
+                    "lat": 26.9248,
+                    "lng": 75.8246
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.328962Z"
+                }
+              },
+              {
+                "from_place_id": "jantar-mantar",
+                "to_place_id": "hawa-mahal",
+                "mode": "drive",
+                "duration_minutes": 1,
+                "distance_km": 0.29,
+                "polyline": [
+                  {
+                    "lat": 26.9248,
+                    "lng": 75.8246
+                  },
+                  {
+                    "lat": 26.9239,
+                    "lng": 75.8267
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.329039Z"
+                }
+              },
+              {
+                "from_place_id": "hawa-mahal",
+                "to_place_id": "albert-hall",
+                "mode": "drive",
+                "duration_minutes": 5,
+                "distance_km": 1.92,
+                "polyline": [
+                  {
+                    "lat": 26.9239,
+                    "lng": 75.8267
+                  },
+                  {
+                    "lat": 26.9117,
+                    "lng": 75.8195
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.329125Z"
+                }
+              }
+            ],
+            "estimated_cost": 700.0
+          },
+          {
+            "day_number": 3,
+            "date": "2027-01-02",
+            "activities": [
+              {
+                "id": "e3c73237-2d00-498c-8ad7-e326e11e7796",
+                "place_id": "patrika-gate",
+                "title": "Patrika Gate",
+                "start_time": "09:23",
+                "end_time": "10:08",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 0.0,
+                "kind": "visit"
+              },
+              {
+                "id": "5d0146f3-dc8c-4355-8632-2f3708776237",
+                "place_id": "birla-mandir",
+                "title": "Birla Mandir",
+                "start_time": "10:53",
+                "end_time": "11:53",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 0.0,
+                "kind": "visit"
+              },
+              {
+                "id": "9a046752-e156-44b7-97a7-667b8cded18d",
+                "place_id": "jal-mahal",
+                "title": "Jal Mahal waterfront",
+                "start_time": "12:46",
+                "end_time": "13:31",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 0.0,
+                "kind": "visit"
+              }
+            ],
+            "routes": [
+              {
+                "from_place_id": "demo-garden",
+                "to_place_id": "patrika-gate",
+                "mode": "drive",
+                "duration_minutes": 23,
+                "distance_km": 8.87,
+                "polyline": [
+                  {
+                    "lat": 26.9168,
+                    "lng": 75.7998
+                  },
+                  {
+                    "lat": 26.8533,
+                    "lng": 75.807
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.329211Z"
+                }
+              },
+              {
+                "from_place_id": "patrika-gate",
+                "to_place_id": "birla-mandir",
+                "mode": "drive",
+                "duration_minutes": 15,
+                "distance_km": 5.72,
+                "polyline": [
+                  {
+                    "lat": 26.8533,
+                    "lng": 75.807
+                  },
+                  {
+                    "lat": 26.894,
+                    "lng": 75.8137
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.329278Z"
+                }
+              },
+              {
+                "from_place_id": "birla-mandir",
+                "to_place_id": "jal-mahal",
+                "mode": "drive",
+                "duration_minutes": 23,
+                "distance_km": 9.2,
+                "polyline": [
+                  {
+                    "lat": 26.894,
+                    "lng": 75.8137
+                  },
+                  {
+                    "lat": 26.9535,
+                    "lng": 75.8462
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.329347Z"
+                }
+              }
+            ],
+            "estimated_cost": 0.0
+          },
+          {
+            "day_number": 4,
+            "date": "2027-01-03",
+            "activities": [
+              {
+                "id": "6cbdcf7b-bd39-4420-b2f2-c518989bc33c",
+                "place_id": "bapu-bazaar",
+                "title": "Bapu Bazaar",
+                "start_time": "11:00",
+                "end_time": "12:30",
+                "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+                "cost": 0.0,
+                "kind": "visit"
+              }
+            ],
+            "routes": [
+              {
+                "from_place_id": "demo-garden",
+                "to_place_id": "bapu-bazaar",
+                "mode": "drive",
+                "duration_minutes": 7,
+                "distance_km": 2.73,
+                "polyline": [
+                  {
+                    "lat": 26.9168,
+                    "lng": 75.7998
+                  },
+                  {
+                    "lat": 26.9154,
+                    "lng": 75.8218
+                  }
+                ],
+                "estimated": true,
+                "source": {
+                  "label": "Demo straight-line estimate; not road directions",
+                  "url": "https://example.com/demo-routes",
+                  "retrieved_at": "2026-12-01T16:39:24.329431Z"
+                }
+              }
+            ],
+            "estimated_cost": 0.0
+          }
+        ],
+        "places": [
+          {
+            "id": "amber-fort",
+            "name": "Amber Fort",
+            "location": {
+              "lat": 26.9855,
+              "lng": 75.8513
+            },
+            "category": "heritage",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 150,
+            "estimated_cost": 200.0,
+            "currency": "INR",
+            "opening_hours": "08:00\u201317:30",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9855,75.8513",
+              "retrieved_at": "2026-12-01T16:39:24.327827Z"
+            }
+          },
+          {
+            "id": "panna-meena",
+            "name": "Panna Meena ka Kund",
+            "location": {
+              "lat": 26.9962,
+              "lng": 75.851
+            },
+            "category": "architecture",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 45,
+            "estimated_cost": 0.0,
+            "currency": "INR",
+            "opening_hours": "08:00\u201318:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9962,75.851",
+              "retrieved_at": "2026-12-01T16:39:24.327855Z"
+            }
+          },
+          {
+            "id": "jal-mahal",
+            "name": "Jal Mahal waterfront",
+            "location": {
+              "lat": 26.9535,
+              "lng": 75.8462
+            },
+            "category": "scenic",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 45,
+            "estimated_cost": 0.0,
+            "currency": "INR",
+            "opening_hours": "06:00\u201320:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9535,75.8462",
+              "retrieved_at": "2026-12-01T16:39:24.327867Z"
+            }
+          },
+          {
+            "id": "city-palace",
+            "name": "City Palace",
+            "location": {
+              "lat": 26.9258,
+              "lng": 75.8237
+            },
+            "category": "culture",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 120,
+            "estimated_cost": 300.0,
+            "currency": "INR",
+            "opening_hours": "09:30\u201317:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9258,75.8237",
+              "retrieved_at": "2026-12-01T16:39:24.327878Z"
+            }
+          },
+          {
+            "id": "jantar-mantar",
+            "name": "Jantar Mantar",
+            "location": {
+              "lat": 26.9248,
+              "lng": 75.8246
+            },
+            "category": "history",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 75,
+            "estimated_cost": 100.0,
+            "currency": "INR",
+            "opening_hours": "09:00\u201317:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9248,75.8246",
+              "retrieved_at": "2026-12-01T16:39:24.327891Z"
+            }
+          },
+          {
+            "id": "hawa-mahal",
+            "name": "Hawa Mahal",
+            "location": {
+              "lat": 26.9239,
+              "lng": 75.8267
+            },
+            "category": "architecture",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 60,
+            "estimated_cost": 100.0,
+            "currency": "INR",
+            "opening_hours": "09:00\u201317:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9239,75.8267",
+              "retrieved_at": "2026-12-01T16:39:24.327901Z"
+            }
+          },
+          {
+            "id": "albert-hall",
+            "name": "Albert Hall Museum",
+            "location": {
+              "lat": 26.9117,
+              "lng": 75.8195
+            },
+            "category": "museum",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 90,
+            "estimated_cost": 150.0,
+            "currency": "INR",
+            "opening_hours": "09:00\u201317:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9117,75.8195",
+              "retrieved_at": "2026-12-01T16:39:24.327912Z"
+            }
+          },
+          {
+            "id": "bapu-bazaar",
+            "name": "Bapu Bazaar",
+            "location": {
+              "lat": 26.9154,
+              "lng": 75.8218
+            },
+            "category": "shopping",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 90,
+            "estimated_cost": 0.0,
+            "currency": "INR",
+            "opening_hours": "11:00\u201320:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9154,75.8218",
+              "retrieved_at": "2026-12-01T16:39:24.327924Z"
+            }
+          },
+          {
+            "id": "nahargarh",
+            "name": "Nahargarh Fort",
+            "location": {
+              "lat": 26.9373,
+              "lng": 75.8155
+            },
+            "category": "scenic",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 120,
+            "estimated_cost": 100.0,
+            "currency": "INR",
+            "opening_hours": "10:00\u201317:30",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.9373,75.8155",
+              "retrieved_at": "2026-12-01T16:39:24.327936Z"
+            }
+          },
+          {
+            "id": "patrika-gate",
+            "name": "Patrika Gate",
+            "location": {
+              "lat": 26.8533,
+              "lng": 75.807
+            },
+            "category": "architecture",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 45,
+            "estimated_cost": 0.0,
+            "currency": "INR",
+            "opening_hours": "06:00\u201320:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.8533,75.807",
+              "retrieved_at": "2026-12-01T16:39:24.327948Z"
+            }
+          },
+          {
+            "id": "birla-mandir",
+            "name": "Birla Mandir",
+            "location": {
+              "lat": 26.894,
+              "lng": 75.8137
+            },
+            "category": "culture",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 60,
+            "estimated_cost": 0.0,
+            "currency": "INR",
+            "opening_hours": "08:00\u201312:00; 16:00\u201320:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.894,75.8137",
+              "retrieved_at": "2026-12-01T16:39:24.327958Z"
+            }
+          },
+          {
+            "id": "jawahar-circle",
+            "name": "Jawahar Circle",
+            "location": {
+              "lat": 26.8508,
+              "lng": 75.8067
+            },
+            "category": "nature",
+            "description": "Demo attraction: visit duration, rating, admission price, and opening hours are illustrative.",
+            "rating": 4.5,
+            "visit_minutes": 60,
+            "estimated_cost": 0.0,
+            "currency": "INR",
+            "opening_hours": "06:00\u201320:00",
+            "source": {
+              "label": "Jaipur demo fixture \u00b7 illustrative details",
+              "url": "https://www.google.com/maps/search/?api=1&query=26.8508,75.8067",
+              "retrieved_at": "2026-12-01T16:39:24.327975Z"
+            }
+          }
+        ],
+        "hotels": [
+          {
+            "id": "demo-haveli-2026-12-31-2027-01-03-2-1",
+            "hotel_id": "demo-haveli",
+            "name": "Pink City Haveli \u00b7 demo",
+            "location": {
+              "lat": 26.9221,
+              "lng": 75.8171
+            },
+            "nightly_price": 2800.0,
+            "total_price": 8400.0,
+            "currency": "INR",
+            "nights": 3,
+            "rating": 4.5,
+            "amenities": [
+              "Wi-Fi",
+              "Breakfast",
+              "Courtyard"
+            ],
+            "cancellation_policy": "Demo policy: free cancellation until 24 hours before check-in.",
+            "room_name": "1 room(s), 2 adult(s) \u00b7 simulated occupancy",
+            "booking_url": null,
+            "source": {
+              "label": "Synthetic demo hotel inventory",
+              "url": "https://example.com/demo-hotels",
+              "retrieved_at": "2026-12-01T16:39:24.327605Z"
+            },
+            "available": true,
+            "expires_at": "2026-12-01T16:54:24.327608Z"
+          },
+          {
+            "id": "demo-garden-2026-12-31-2027-01-03-2-1",
+            "hotel_id": "demo-garden",
+            "name": "Aravalli Garden Stay \u00b7 demo",
+            "location": {
+              "lat": 26.9168,
+              "lng": 75.7998
+            },
+            "nightly_price": 4200.0,
+            "total_price": 12600.0,
+            "currency": "INR",
+            "nights": 3,
+            "rating": 4.7,
+            "amenities": [
+              "Wi-Fi",
+              "Pool",
+              "Breakfast"
+            ],
+            "cancellation_policy": "Demo policy: free cancellation until 24 hours before check-in.",
+            "room_name": "1 room(s), 2 adult(s) \u00b7 simulated occupancy",
+            "booking_url": null,
+            "source": {
+              "label": "Synthetic demo hotel inventory",
+              "url": "https://example.com/demo-hotels",
+              "retrieved_at": "2026-12-01T16:39:24.327641Z"
+            },
+            "available": true,
+            "expires_at": "2026-12-01T16:54:24.327642Z"
+          },
+          {
+            "id": "demo-studio-2026-12-31-2027-01-03-2-1",
+            "hotel_id": "demo-studio",
+            "name": "Old City Studio \u00b7 demo",
+            "location": {
+              "lat": 26.9199,
+              "lng": 75.8227
+            },
+            "nightly_price": 1800.0,
+            "total_price": 5400.0,
+            "currency": "INR",
+            "nights": 3,
+            "rating": 4.2,
+            "amenities": [
+              "Wi-Fi",
+              "Kitchenette"
+            ],
+            "cancellation_policy": "Demo policy: free cancellation until 24 hours before check-in.",
+            "room_name": "1 room(s), 2 adult(s) \u00b7 simulated occupancy",
+            "booking_url": null,
+            "source": {
+              "label": "Synthetic demo hotel inventory",
+              "url": "https://example.com/demo-hotels",
+              "retrieved_at": "2026-12-01T16:39:24.327662Z"
+            },
+            "available": true,
+            "expires_at": "2026-12-01T16:54:24.327663Z"
+          }
+        ],
+        "selected_hotel_id": "demo-garden-2026-12-31-2027-01-03-2-1",
+        "budget": {
+          "total_limit": 30000.0,
+          "hotel_total": 12600.0,
+          "activities_total": 1700.0,
+          "transport_total": 0.0,
+          "estimated_total": 14300.0,
+          "currency": "INR",
+          "remaining": 15700.0
+        },
+        "warnings": [
+          "Simulated travel data and hotel offers. Prices, availability and routes are illustrative."
+        ],
+        "assumptions": [
+          "Demo fixtures simulate the complete research workflow; no model or live travel service was called.",
+          "Checkout day has at most one activity; daily visits start at 09:00 with 30-minute breaks.",
+          "Attraction estimates are per adult and multiplied by the party size; hotel totals cover the requested rooms.",
+          "Airfare, insurance, unlisted meals and local transport fares are excluded; route services provide time and distance, not fares.",
+          "Opening hours are checked only when a simple daily window is supplied; holiday and weekly schedules need confirmation."
+        ],
+        "mode": "demo",
+        "created_at": "2026-12-01T16:39:24.329533Z"
+      },
+      "at": "2026-12-01T16:39:24.330470Z"
+    }
+  ],
+  "booking_tool": "prepare_simulated_booking in live; deterministic dummy API tool in demo",
+  "dummy_api_calls": [
+    "POST /quotes",
+    "POST /reservations"
+  ],
+  "quote": {
+    "id": "fb67c86a-3ddd-4a5f-a669-17888715bc71",
+    "trip_id": "bc8a3535-2367-4437-9ba0-8ac31c9e9bf2",
+    "offer_id": "demo-garden-2026-12-31-2027-01-03-2-1",
+    "hotel_name": "Aravalli Garden Stay \u00b7 demo",
+    "room_name": "1 room(s), 2 adult(s) \u00b7 simulated occupancy",
+    "check_in": "2026-12-31",
+    "check_out": "2027-01-03",
+    "adults": 2,
+    "rooms": 1,
+    "total_price": 12600.0,
+    "currency": "INR",
+    "cancellation_policy": "Demo policy: free cancellation until 24 hours before check-in.",
+    "expires_at": "2026-12-01T16:49:24.335652Z",
+    "simulation": true,
+    "status": "awaiting_approval"
+  },
+  "decision": "approve",
+  "confirmation": {
+    "id": "e889fb3c-01c1-42e8-bddc-31ce032c1e9d",
+    "quote_id": "fb67c86a-3ddd-4a5f-a669-17888715bc71",
+    "reference": "SIM-27C4A1DF",
+    "status": "confirmed",
+    "simulation": true,
+    "message": "Simulated reservation only. No hotel was booked and no payment was taken."
+  }
+}
