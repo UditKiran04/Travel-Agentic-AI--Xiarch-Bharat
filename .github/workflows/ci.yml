@@ -1,0 +1,50 @@
+name: Verify travel assistant
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install uv
+      - run: uv sync
+      - run: uv run pytest -q
+      - run: PYTHONPATH=backend uv run python evals/run.py --output /tmp/roam-eval.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Check browser workflows against real backend
+        shell: bash
+        run: |
+          uv run uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 > /tmp/roam-api.log 2>&1 &
+          api_pid=$!
+          npm --prefix frontend run dev > /tmp/roam-ui.log 2>&1 &
+          ui_pid=$!
+          trap 'kill "$api_pid" "$ui_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time, urllib.request
+          for url in ['http://127.0.0.1:8000/api/health', 'http://127.0.0.1:5173']:
+              for attempt in range(60):
+                  try:
+                      with urllib.request.urlopen(url, timeout=2) as response:
+                          assert response.status == 200
+                      break
+                  except Exception:
+                      time.sleep(1)
+              else:
+                  raise SystemExit(f'Server unavailable: {url}')
+          PY
+          npm --prefix frontend run test:e2e

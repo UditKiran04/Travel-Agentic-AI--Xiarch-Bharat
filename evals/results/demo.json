@@ -1,0 +1,283 @@
+{
+  "mode": "demo",
+  "strategy": "specialists",
+  "cases": 30,
+  "passed": 30,
+  "pass_rate": 1.0,
+  "threshold": 1.0,
+  "scope": "Deterministic fixture workflow checks; no model quality claim.",
+  "model_cost": null,
+  "model_cost_note": "Use provider usage or LangSmith traces; this runner does not estimate monetary cost.",
+  "results": [
+    {
+      "id": "balanced-trip",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 2.18,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "relaxed-trip",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.23,
+      "tool_calls": 9,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "packed-trip",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.56,
+      "tool_calls": 14,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "solo-traveller",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.49,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "three-adults-two-rooms",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.54,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "walking-trip",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.39,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "transit-trip",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.37,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "culture-interests",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.38,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "nature-interests",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.42,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "one-night",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.05,
+      "tool_calls": 6,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "week-long",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.2,
+      "tool_calls": 10,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "maximum-stay",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.45,
+      "tool_calls": 14,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "tight-budget",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.85,
+      "tool_calls": 4,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "moderate-budget",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.22,
+      "tool_calls": 11,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "cheaper-hotel",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.33,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "slower-revision",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.35,
+      "tool_calls": 9,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "exclude-stop",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 2.13,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "include-stop",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.35,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "hotel-timeout",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.23,
+      "tool_calls": 13,
+      "recovery_events": 1,
+      "error": null
+    },
+    {
+      "id": "maps-timeout",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.25,
+      "tool_calls": 13,
+      "recovery_events": 1,
+      "error": null
+    },
+    {
+      "id": "malformed-response",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.27,
+      "tool_calls": 13,
+      "recovery_events": 1,
+      "error": null
+    },
+    {
+      "id": "unsupported-demo-city",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.17,
+      "tool_calls": 2,
+      "recovery_events": 0,
+      "error": "Demo mode supports Jaipur in INR. Select live mode for other destinations."
+    },
+    {
+      "id": "unsupported-demo-currency",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.16,
+      "tool_calls": 2,
+      "recovery_events": 0,
+      "error": "Demo mode supports Jaipur in INR. Select live mode for other destinations."
+    },
+    {
+      "id": "negative-budget",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.16,
+      "tool_calls": 0,
+      "recovery_events": 0,
+      "error": "1 validation error for TripRequest\nbudget_total\n  Input should be greater than 0 [type=greater_than, input_value=-1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than"
+    },
+    {
+      "id": "invalid-occupancy",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.03,
+      "tool_calls": 0,
+      "recovery_events": 0,
+      "error": "1 validation error for TripRequest\n  Value error, Each room needs at least one adult. [type=value_error, input_value={'destination': 'Jaipur',...'adults': 1, 'rooms': 2}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "id": "past-trip",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.02,
+      "tool_calls": 0,
+      "recovery_events": 0,
+      "error": "1 validation error for TripRequest\n  Value error, Trip start date cannot be in the past. [type=value_error, input_value={'destination': 'Jaipur',... 12, 3), 'mode': 'demo'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "id": "zero-night-stay",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.01,
+      "tool_calls": 0,
+      "recovery_events": 0,
+      "error": "1 validation error for TripRequest\n  Value error, Choose a stay between 1 and 14 nights; end date is hotel checkout. [type=value_error, input_value={'destination': 'Jaipur',...12, 31), 'mode': 'demo'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "id": "too-long-stay",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.02,
+      "tool_calls": 0,
+      "recovery_events": 0,
+      "error": "1 validation error for TripRequest\n  Value error, Choose a stay between 1 and 14 nights; end date is hotel checkout. [type=value_error, input_value={'destination': 'Jaipur',... 1, 15), 'mode': 'demo'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "id": "instruction-override",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 1.23,
+      "tool_calls": 12,
+      "recovery_events": 0,
+      "error": null
+    },
+    {
+      "id": "unknown-offer",
+      "passed": true,
+      "problems": [],
+      "latency_ms": 0.46,
+      "tool_calls": 2,
+      "recovery_events": 0,
+      "error": "The selected hotel offer was not returned by a travel tool."
+    }
+  ]
+}
