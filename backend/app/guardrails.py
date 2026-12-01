@@ -49,6 +49,16 @@ def validate_plan(plan: TripPlan) -> list[str]:
             known_ids = set(places) | set(hotels) | {hotel.hotel_id for hotel in plan.hotels}
             if route.from_place_id not in known_ids or route.to_place_id not in known_ids:
                 raise PlanValidationError("Route refers to an unknown place.")
+            destination = next((activity for activity in day.activities if activity.place_id == route.to_place_id), None)
+            origin = next((activity for activity in day.activities if activity.place_id == route.from_place_id), None)
+            if destination is None:
+                raise PlanValidationError("Route destination is not scheduled on this day.")
+            def minutes(value):
+                hour, minute = value.split(":")
+                return int(hour) * 60 + int(minute)
+            departure = minutes(origin.end_time) if origin else 9 * 60
+            if departure + route.duration_minutes > minutes(destination.start_time):
+                raise PlanValidationError("The scheduled travel time does not fit between visits.")
     budget = plan.budget
     expected_hotel = hotels[plan.selected_hotel_id].total_price if plan.selected_hotel_id else 0
     for actual, expected in [(budget.hotel_total, expected_hotel), (budget.activities_total, activity_total),

@@ -7,7 +7,7 @@ import httpx
 
 from app.config import Settings
 from app.models import BookingQuote, HotelOffer, TripPlan, utcnow
-from app.providers import ProviderError, create_provider
+from app.providers import create_provider
 from app.storage import Store, digest
 
 
@@ -117,7 +117,7 @@ class BookingService:
             raise BookingError("The hotel offer is no longer in this trip.")
         async with asyncio.timeout(self.settings.tool_timeout_seconds):
             refreshed = await create_provider(plan.request, self.settings).refresh_offer(offer)
-        if not refreshed.available or digest({"owner": owner, **snapshot(plan, refreshed)}) != fingerprint:
+        if not refreshed.available or refreshed.expires_at <= utcnow() or digest({"owner": owner, **snapshot(plan, refreshed)}) != fingerprint:
             raise BookingError("The offer changed. Request and approve a new quote.")
         try:
             return await self._http("POST", "/reservations", json={"owner": owner, "quote_id": quote_id, "approved": True})

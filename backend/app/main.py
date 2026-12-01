@@ -5,8 +5,6 @@ import logging
 import os
 import re
 import secrets
-from dataclasses import dataclass
-from typing import Callable
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -152,7 +150,7 @@ def create_app(config: Settings | None = None) -> FastAPI:
         included = (set(previous.request.included_place_ids) | set(body.included_place_ids)) - set(body.excluded_place_ids)
         values = {**previous.request.model_dump(), "message": body.message, "simulate_failure": None,
                   "excluded_place_ids": sorted(excluded), "included_place_ids": sorted(included),
-                  "selected_hotel_id": body.hotel_offer_id or previous.selected_hotel_id}
+                  "selected_hotel_id": body.hotel_offer_id or (None if body.message.strip() else previous.selected_hotel_id)}
         return stream(request.state.owner, TripRequest.model_validate(values), previous)
 
     @app.post("/api/trips/{trip_id}/bookings/quote")

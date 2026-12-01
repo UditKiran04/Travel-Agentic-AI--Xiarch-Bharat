@@ -2,7 +2,7 @@ from datetime import date, datetime, timezone
 from typing import Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 
 def utcnow() -> datetime:
@@ -14,7 +14,7 @@ def new_id() -> str:
 
 
 class Model(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
 
 class Location(Model):
@@ -25,7 +25,7 @@ class Location(Model):
 class Source(Model):
     label: str
     url: HttpUrl
-    retrieved_at: datetime = Field(default_factory=utcnow)
+    retrieved_at: AwareDatetime = Field(default_factory=utcnow)
 
 
 class TripRequest(Model):
@@ -75,7 +75,7 @@ class Place(Model):
     description: str = ""
     rating: float | None = Field(default=None, ge=0, le=5)
     visit_minutes: int = Field(default=90, ge=15, le=480)
-    estimated_cost: float = Field(default=0, ge=0)
+    estimated_cost: float = Field(default=0, ge=0, description="Estimated admission or meal cost per adult; unknown live prices are explicitly excluded.")
     currency: str = "INR"
     opening_hours: str | None = None
     source: Source
@@ -97,7 +97,7 @@ class HotelOffer(Model):
     booking_url: HttpUrl | None = None
     source: Source
     available: bool = True
-    expires_at: datetime
+    expires_at: AwareDatetime
 
 
 class RouteLeg(Model):
@@ -131,11 +131,11 @@ class DayPlan(Model):
 
 
 class Budget(Model):
-    total_limit: float
-    hotel_total: float
-    activities_total: float
-    transport_total: float
-    estimated_total: float
+    total_limit: float = Field(gt=0)
+    hotel_total: float = Field(ge=0)
+    activities_total: float = Field(ge=0)
+    transport_total: float = Field(ge=0)
+    estimated_total: float = Field(ge=0)
     currency: str
     remaining: float
 
@@ -187,7 +187,7 @@ class BookingQuote(Model):
     total_price: float
     currency: str
     cancellation_policy: str
-    expires_at: datetime
+    expires_at: AwareDatetime
     simulation: Literal[True] = True
     status: Literal["awaiting_approval", "confirmed", "rejected", "expired"] = "awaiting_approval"
 
