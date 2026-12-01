@@ -85,7 +85,7 @@ async def main(args):
         transcripts.append(transcript)
         print(f"{'PASS' if result['passed'] else 'FAIL'} {case['id']}")
     passed = sum(row["passed"] for row in rows)
-    report = {"mode": args.mode, "strategy": args.strategy, "cases": len(rows), "passed": passed,
+    report = {"mode": args.mode, "strategy": args.strategy if args.mode == "live" else "simulated", "cases": len(rows), "passed": passed,
               "pass_rate": passed / len(rows), "threshold": args.threshold,
               "scope": "Deterministic fixture workflow checks; no model quality claim." if args.mode == "demo" else "Live model and MCP workflow checks; review source grounding and personalisation manually.",
               "model_cost": None, "model_cost_note": "Use provider usage or LangSmith traces; this runner does not estimate monetary cost.",
