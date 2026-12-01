@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+from typing import Literal
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, ConfigDict
@@ -18,6 +19,7 @@ class Settings(BaseModel):
     frontend_origin: str = "http://localhost:5173"
     google_maps_browser_key: str = ""
     demo_enabled: bool = True
+    agent_strategy: Literal["specialists", "single"] = "specialists"
 
     def __init__(self, **values):
         load_dotenv()

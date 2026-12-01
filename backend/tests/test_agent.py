@@ -129,32 +129,48 @@ def test_multiperiod_and_weekly_hours_are_not_misread_as_daily_windows():
 
 
 @pytest.mark.skipif(importlib.util.find_spec("deepagents") is None, reason="Deep Agents is not installed in this offline environment")
-def test_real_deepagents_graph_researches_with_scripted_model(tmp_path, monkeypatch):
-    from langchain.chat_models import init_chat_model
+@pytest.mark.parametrize("strategy", ["specialists", "single"])
+def test_real_deepagents_graph_researches_with_scripted_model(tmp_path, monkeypatch, strategy):
     from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
     from langchain_core.messages import AIMessage
+    from pydantic import Field
 
     class ToolModel(FakeMessagesListChatModel):
+        tool_sets: list[set[str]] = Field(default_factory=list)
+
         def bind_tools(self, tools, **kwargs):
+            self.tool_sets.append({item.name if hasattr(item, "name") else item.get("function", item)["name"] for item in tools})
             return self
 
     trip = request(mode="live")
     provider = DemoProvider(trip.model_copy(update={"mode": "demo"}))
     hotel = asyncio.run(provider.search_hotels(trip))[0]
     selection = PlanSelection(hotel_offer_id=hotel.id, days=[SelectedDay(place_ids=["amber-fort"]), SelectedDay(place_ids=["city-palace"]), SelectedDay()], summary="Scripted graph integration test")
-    responses = [
+    research_responses = [
         AIMessage(content="", tool_calls=[{"name": "task", "args": {"description": "Research hotels for the exact request.", "subagent_type": "hotel-researcher"}, "id": "hotel-task"}]),
         AIMessage(content="", tool_calls=[{"name": "search_hotels", "args": {}, "id": "hotel-search"}]),
         AIMessage(content="Hotel offers returned."),
         AIMessage(content="", tool_calls=[{"name": "task", "args": {"description": "Research attractions for the exact request.", "subagent_type": "attraction-researcher"}, "id": "place-task"}]),
         AIMessage(content="", tool_calls=[{"name": "search_attractions", "args": {}, "id": "place-search"}]),
         AIMessage(content="Attractions returned."),
+    ]
+    if strategy == "single":
+        research_responses = [research_responses[1], research_responses[4]]
+    responses = [
+        AIMessage(content="", tool_calls=[{"name": "execute", "args": {"command": "echo unavailable"}, "id": "disallowed-tool"}]),
+        *research_responses,
         AIMessage(content="", tool_calls=[{"name": "PlanSelection", "args": selection.model_dump(), "id": "selection"}]),
     ]
     model = ToolModel(responses=responses)
     monkeypatch.setattr("langchain.chat_models.init_chat_model", lambda *args, **kwargs: model)
-    plan, events = run_plan(trip, provider, settings=Settings(checkpoint_path=tmp_path / "checkpoints.sqlite"))
+    plan, events = run_plan(trip, provider, settings=Settings(checkpoint_path=tmp_path / "checkpoints.sqlite", agent_strategy=strategy))
     assert plan.mode == "live"
     assert plan.selected_hotel_id == hotel.id
-    assert {event.data.get("agent") for event in events if event.type == "tool"} >= {"hotel-researcher", "attraction-researcher"}
+    expected_agents = {"coordinator"} if strategy == "single" else {"hotel-researcher", "attraction-researcher"}
+    assert {event.data.get("agent") for event in events if event.type == "tool"} >= expected_agents
+    assert model.tool_sets
+    assert any("PlanSelection" in names for names in model.tool_sets)
+    assert all(names <= {"task", "write_todos", "search_hotels", "search_attractions", "PlanSelection"} for names in model.tool_sets)
+    if strategy == "single":
+        assert all("task" not in names for names in model.tool_sets)
     assert (tmp_path / "checkpoints.sqlite").exists()

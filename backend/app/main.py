@@ -67,6 +67,10 @@ def create_app(config: Settings | None = None) -> FastAPI:
     async def provider_error(request, exc):
         return JSONResponse({"detail": str(exc)}, status_code=503)
 
+    @app.exception_handler(TimeoutError)
+    async def provider_timeout(request, exc):
+        return JSONResponse({"detail": "The travel provider timed out. Retry the read or check reservation status before submitting again."}, status_code=503)
+
     @app.get("/api/health")
     async def health():
         return {"status": "ok", "booking": "simulation_only"}
