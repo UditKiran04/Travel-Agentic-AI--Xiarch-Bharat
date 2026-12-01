@@ -141,6 +141,40 @@ def test_origin_size_and_internal_booking_api_boundaries(app):
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("configured,origin", [
+    ("http://127.0.0.1:5174", "http://localhost:5174"),
+    ("http://localhost:5174", "http://127.0.0.1:5174"),
+])
+def test_configured_loopback_origin_accepts_both_hostnames(tmp_path, configured, origin):
+    app = create_app(Settings(database_path=tmp_path / "origins.sqlite", frontend_origin=configured))
+
+    async def scenario():
+        async with client(app) as http:
+            response = await http.post("/api/trips", json=trip_body(), headers={"Origin": origin})
+            assert events(response)[-1]["type"] == "plan"
+            assert response.headers["access-control-allow-origin"] == origin
+            preflight = await http.options("/api/trips", headers={
+                "Origin": origin, "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            })
+            assert preflight.status_code == 200
+            assert preflight.headers["access-control-allow-origin"] == origin
+    asyncio.run(scenario())
+
+
+def test_proxy_preserved_host_accepts_frontend_port_and_rejects_unrelated_origin(app):
+    async def scenario():
+        async with client(app) as http:
+            headers = {"Host": "127.0.0.1:5174", "Origin": "http://127.0.0.1:5174"}
+            response = await http.post("/api/trips", json=trip_body(), headers=headers)
+            assert events(response)[-1]["type"] == "plan"
+            denied = await http.post("/api/trips", json=trip_body(), headers={
+                **headers, "Origin": "https://untrusted.example",
+            })
+            assert denied.status_code == 403
+    asyncio.run(scenario())
+
+
 def test_live_configuration_error_never_returns_demo_inventory(app):
     async def scenario():
         async with client(app) as http:

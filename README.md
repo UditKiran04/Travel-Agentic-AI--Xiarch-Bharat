@@ -24,6 +24,8 @@ npm run dev
 
 Open **http://127.0.0.1:5173**. The backend documentation is at **http://127.0.0.1:8000/docs**. Keep both processes running. The default Jaipur/INR demo needs no credentials. It uses synthetic hotel offers and illustrative attraction prices, opening hours, and straight-line route estimates. It does not invoke an LLM. Map tiles require internet; the itinerary remains available when tiles fail.
 
+If Vite prints another port, such as `5174`, open that URL. The API proxy preserves the frontend host so the origin check recognises same-origin requests on that port. If you call the backend directly from a separate frontend origin, set `FRONTEND_ORIGIN` in `.env` to that exact scheme, host, and port, then restart the backend. Both `localhost` and `127.0.0.1` are accepted for a configured loopback origin.
+
 For live Deep Agents planning, follow [provider setup](docs/providers.md): configure model credentials, two Google Maps keys, a hotel MCP/provider account, and `mcp.json`. The UI exposes live mode when these prerequisites are present; startup detection does not certify provider connectivity. Live failures return explicit errors and never substitute fixture data. Native Windows users should adapt the shell commands and MCP Python executable paths as described in that guide.
 
 ## Try the workflow

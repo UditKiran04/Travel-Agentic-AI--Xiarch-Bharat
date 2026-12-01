@@ -5,6 +5,7 @@ import logging
 import os
 import re
 import secrets
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -33,7 +34,13 @@ def create_app(config: Settings | None = None) -> FastAPI:
     booking = BookingService(config, store, dummy, token)
     app.state.booking = booking
     app.mount("/api/dummy-bookings", dummy)
-    origins = list({config.frontend_origin, config.frontend_origin.replace("localhost", "127.0.0.1")})
+    origins = {config.frontend_origin.rstrip("/")}
+    frontend = urlsplit(config.frontend_origin)
+    if frontend.hostname in {"localhost", "127.0.0.1"}:
+        alias = "localhost" if frontend.hostname == "127.0.0.1" else "127.0.0.1"
+        port = f":{frontend.port}" if frontend.port is not None else ""
+        origins.add(f"{frontend.scheme}://{alias}{port}")
+    origins = sorted(origins)
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
     active: set[str] = set()
