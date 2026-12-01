@@ -2,7 +2,6 @@ import asyncio
 import contextlib
 import importlib.util
 import logging
-import os
 import re
 import secrets
 from urllib.parse import urlsplit
@@ -84,12 +83,12 @@ def create_app(config: Settings | None = None) -> FastAPI:
 
     @app.get("/api/config")
     async def configuration():
-        model_available = importlib.util.find_spec("deepagents") is not None
-        key_available = bool(os.environ.get("OPENAI_API_KEY")) if config.model.startswith("openai:") else True
+        model_available = all(importlib.util.find_spec(module) is not None for module in ("deepagents", "langchain_google_genai"))
+        key_available = bool(config.vertex_api_key.get_secret_value().strip())
         configured = config.mcp_config_path.exists()
         available = model_available and key_available and configured and bool(config.google_maps_browser_key)
         return {"demo_available": config.demo_enabled, "live_available": available,
-                "live_reason": "" if available else "Live mode needs Deep Agents, a model key, mcp.json, and a browser maps key. See README.",
+                "live_reason": "" if available else "Live mode needs Deep Agents, the Google GenAI integration, VERTEX_API_KEY, mcp.json, and a browser maps key. See README.",
                 "google_maps_browser_key": config.google_maps_browser_key}
 
     def stream(owner: str, trip_request: TripRequest, previous=None):

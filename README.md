@@ -28,6 +28,8 @@ If Vite prints another port, such as `5174`, open that URL. The API proxy preser
 
 For live Deep Agents planning, follow [provider setup](docs/providers.md): configure model credentials, two Google Maps keys, a hotel MCP/provider account, and `mcp.json`. The UI exposes live mode when these prerequisites are present; startup detection does not certify provider connectivity. Live failures return explicit errors and never substitute fixture data. Native Windows users should adapt the shell commands and MCP Python executable paths as described in that guide.
 
+Gemini runs through **Vertex AI**. Put your key in `.env` as `VERTEX_API_KEY=...` and set `MODEL=google_genai:gemini-3.5-flash`. Express-mode keys need no project setting; for project-scoped access set `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`. Run `uv sync` after upgrading, then restart the backend. Never put the Vertex key in frontend code.
+
 ## Try the workflow
 
 1. Choose future dates, a budget, interests, pace, and travel mode. End date means hotel checkout; a three-night stay has four itinerary days.

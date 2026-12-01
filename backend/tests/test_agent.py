@@ -162,7 +162,7 @@ def test_real_deepagents_graph_researches_with_scripted_model(tmp_path, monkeypa
         AIMessage(content="", tool_calls=[{"name": "PlanSelection", "args": selection.model_dump(), "id": "selection"}]),
     ]
     model = ToolModel(responses=responses)
-    monkeypatch.setattr("langchain.chat_models.init_chat_model", lambda *args, **kwargs: model)
+    monkeypatch.setattr("app.agent.create_chat_model", lambda *args, **kwargs: model)
     plan, events = run_plan(trip, provider, settings=Settings(checkpoint_path=tmp_path / "checkpoints.sqlite", agent_strategy=strategy))
     assert plan.mode == "live"
     assert plan.selected_hotel_id == hotel.id

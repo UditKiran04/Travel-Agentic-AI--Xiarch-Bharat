@@ -3,13 +3,16 @@ import os
 from typing import Literal
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 
 class Settings(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    model: str = "openai:gpt-4.1-mini"
+    model: str = "google_genai:gemini-3.5-flash"
+    vertex_api_key: SecretStr = Field(default=SecretStr(""), exclude=True, repr=False)
+    google_cloud_project: str = ""
+    google_cloud_location: str = "global"
     database_path: Path = Path("data/roam.sqlite")
     checkpoint_path: Path = Path("data/checkpoints.sqlite")
     mcp_config_path: Path = Path("mcp.json")

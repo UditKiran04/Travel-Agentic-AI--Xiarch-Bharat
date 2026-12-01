@@ -1,11 +1,11 @@
 import asyncio
-import os
 from datetime import timedelta
 from typing import Any
 
 import httpx
 
 from app.config import Settings
+from app.llm import create_chat_model
 from app.models import BookingQuote, HotelOffer, TripPlan, utcnow
 from app.providers import create_provider
 from app.storage import Store, digest
@@ -68,8 +68,10 @@ class BookingService:
 
         if plan.mode == "demo":
             return BookingQuote.model_validate(await request_dummy_booking())
-        if not os.environ.get("OPENAI_API_KEY") and self.settings.model.startswith("openai:"):
-            raise BookingError("A model API key is required for live agent booking.")
+        try:
+            model = create_chat_model(self.settings)
+        except ValueError as exc:
+            raise BookingError(str(exc)) from None
         # The model selects the tool; all monetary and guest fields are server-bound closures.
         from langchain.agents import create_agent
         from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
@@ -87,7 +89,7 @@ class BookingService:
             return result
 
         agent = create_agent(
-            model=self.settings.model, tools=[prepare_simulated_booking],
+            model=model, tools=[prepare_simulated_booking],
             system_prompt="Prepare the selected simulated hotel booking by calling prepare_simulated_booking exactly once. Human approval is a separate step. Never claim a real reservation or payment.",
             middleware=[ModelCallLimitMiddleware(run_limit=3), ToolCallLimitMiddleware(run_limit=1)],
         )

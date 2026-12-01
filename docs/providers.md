@@ -16,7 +16,10 @@ Fill these values in `.env`:
 
 | Variable | Purpose |
 | --- | --- |
-| `OPENAI_API_KEY` | Model credentials for the default `MODEL` |
+| `VERTEX_API_KEY` | Vertex AI API key for Gemini; used only on the backend |
+| `MODEL` | Defaults to `google_genai:gemini-3.5-flash`; choose a Gemini model enabled for your Vertex AI key |
+| `GOOGLE_CLOUD_PROJECT` | Optional for Express mode; your project ID for project-scoped access |
+| `GOOGLE_CLOUD_LOCATION` | Vertex AI location when a project is set; defaults to `global` |
 | `GOOGLE_MAPS_API_KEY` | Server key with Places API (New) and Routes API enabled |
 | `GOOGLE_MAPS_BROWSER_KEY` | Separate browser key for Maps JavaScript API, restricted to frontend HTTP referrers |
 | `BOOKING_API_TOKEN` | Booking.com Demand API partner token |
@@ -24,6 +27,8 @@ Fill these values in `.env`:
 | `BOOKING_BASE_URL` | Keep `https://demandapi.booking.com/3.3` for live inventory |
 
 The backend loads `.env`. Secrets are passed to configured subprocesses by environment-variable name, never through browser requests or command arguments. The bundled config expects all listed hotel-server variables to be populated, including the supplied `BOOKING_BASE_URL` default. On Windows, change each `command` in the JSON to `.venv/Scripts/python.exe`.
+
+Both the coordinator/researchers and booking agent use `langchain-google-genai` with `vertexai=True` and the explicitly supplied Vertex key. Express-mode authentication follows Google's [Vertex AI API-key sample](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/samples/googlegenaisdk-vertexai-express-mode); project-scoped settings follow the [LangChain Vertex AI integration](https://reference.langchain.com/python/langchain-google-genai/chat_models/ChatGoogleGenerativeAI). The app does not switch to the Gemini Developer API based on ambient environment variables. The model key is independent of the Maps server/browser keys.
 
 Booking.com requires [Managed Affiliate Partner access](https://developers.booking.com/demand/docs/getting-started/prerequisites). Creating a key does not grant every account every capability. Confirm your account's enabled search and availability access before trying live mode. For provider sandbox data, use `https://demandapi-sandbox.booking.com/3.3` only when your account supports it; sandbox inventory is simulated and must not be presented as live availability.
 
