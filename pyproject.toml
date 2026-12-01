@@ -5,8 +5,8 @@ description = "MCP-connected Deep Agents travel planner with simulated booking"
 requires-python = ">=3.11,<3.15"
 dependencies = [
   "fastapi>=0.115,<1",
-  "uvicorn[standard]>=0.34,<1",
-  "pydantic-settings>=2.7,<3",
+  "uvicorn>=0.34,<1",
+  "python-dotenv>=1,<2",
   "httpx>=0.28,<1",
   "deepagents>=0.3,<1",
   "langchain-openai>=1,<2",

@@ -1,10 +1,12 @@
 from pathlib import Path
+import os
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from dotenv import load_dotenv
+from pydantic import BaseModel, ConfigDict
 
 
-class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+class Settings(BaseModel):
+    model_config = ConfigDict(extra="ignore")
 
     model: str = "openai:gpt-4.1-mini"
     database_path: Path = Path("data/roam.sqlite")
@@ -16,6 +18,11 @@ class Settings(BaseSettings):
     frontend_origin: str = "http://localhost:5173"
     google_maps_browser_key: str = ""
     demo_enabled: bool = True
+
+    def __init__(self, **values):
+        load_dotenv()
+        environment = {key: os.environ[key.upper()] for key in type(self).model_fields if key.upper() in os.environ}
+        super().__init__(**{**environment, **values})
 
 
 settings = Settings()

@@ -36,6 +36,7 @@ class TripRequest(Model):
     rooms: int = Field(default=1, ge=1, le=4)
     budget_total: float = Field(default=30000, gt=0, le=10_000_000)
     currency: str = Field(default="INR", pattern=r"^[A-Z]{3}$")
+    booker_country: str = Field(default="IN", pattern=r"^[A-Z]{2}$")
     interests: list[str] = Field(default_factory=lambda: ["culture", "food"], max_length=8)
     pace: Literal["relaxed", "balanced", "packed"] = "balanced"
     transport: Literal["walk", "drive", "transit"] = "drive"
