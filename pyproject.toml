@@ -1,0 +1,26 @@
+[project]
+name = "roam-travel-assistant"
+version = "0.1.0"
+description = "MCP-connected Deep Agents travel planner with simulated booking"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "pydantic-settings>=2.7,<3",
+  "httpx>=0.28,<1",
+  "deepagents>=0.3,<1",
+  "langchain-openai>=1,<2",
+  "langgraph-checkpoint-sqlite>=2,<4",
+  "mcp>=1.9,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+
+[tool.uv]
+package = false
